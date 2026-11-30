@@ -2,12 +2,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Nuestro calendario ❤️</title>
+    <title>Nuestro calendario de Adviento ❤️</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
@@ -38,7 +40,9 @@
             color: var(--texto);
         }
 
+        /* ============================= */
         /* PORTADA */
+        /* ============================= */
 
         header {
             text-align: center;
@@ -82,7 +86,9 @@
             margin: 25px 0;
         }
 
+        /* ============================= */
         /* CUENTA ATRÁS */
+        /* ============================= */
 
         .contador {
             text-align: center;
@@ -104,7 +110,9 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* ============================= */
         /* CALENDARIO */
+        /* ============================= */
 
         .contenedor {
             width: 92%;
@@ -194,8 +202,6 @@
             color: #806037;
         }
 
-        /* DECORACIÓN DE CASILLAS */
-
         .dia::before {
             content: "✧";
             position: absolute;
@@ -233,7 +239,9 @@
             border: 2px solid var(--dorado);
         }
 
+        /* ============================= */
         /* PROGRESO */
+        /* ============================= */
 
         .progreso {
             text-align: center;
@@ -260,7 +268,9 @@
             transition: width 0.5s;
         }
 
-        /* VENTANA DE LAS FRASES */
+        /* ============================= */
+        /* VENTANA EMERGENTE */
+        /* ============================= */
 
         .modal {
             position: fixed;
@@ -332,7 +342,81 @@
             margin-top: 25px;
         }
 
+        /* ============================= */
+        /* CONTRASEÑA */
+        /* ============================= */
+
+        #zona-contrasena {
+            margin: 25px 0;
+        }
+
+        .titulo-contrasena {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 28px;
+            color: var(--rojo);
+            margin-bottom: 15px;
+        }
+
+        .texto-contrasena {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        #input-contrasena {
+            display: block;
+            width: 100%;
+            border: 1px solid #dcb4b7;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 16px;
+            text-align: center;
+            color: var(--texto);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #input-contrasena:focus {
+            border-color: var(--rojo);
+            box-shadow: 0 0 0 3px #a63d4d15;
+        }
+
+        .boton-desbloquear {
+            width: 100%;
+            background: var(--rojo);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .boton-desbloquear:hover {
+            background: #8d293d;
+        }
+
+        #error-contrasena {
+            color: var(--rojo);
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.5;
+            min-height: 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* ============================= */
         /* NIEVE */
+        /* ============================= */
 
         #nieve {
             position: fixed;
@@ -350,7 +434,9 @@
             animation: caer linear infinite;
         }
 
+        /* ============================= */
         /* PIE DE PÁGINA */
+        /* ============================= */
 
         footer {
             text-align: center;
@@ -371,7 +457,9 @@
             letter-spacing: 2px;
         }
 
+        /* ============================= */
         /* ANIMACIONES */
+        /* ============================= */
 
         @keyframes caer {
             from {
@@ -415,7 +503,27 @@
             }
         }
 
+        @keyframes temblar {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .temblar {
+            animation: temblar 0.3s ease;
+        }
+
+        /* ============================= */
         /* ADAPTACIÓN A MÓVILES */
+        /* ============================= */
 
         @media (max-width: 700px) {
 
@@ -446,6 +554,10 @@
                 font-size: 17px;
             }
 
+            .modal-contenido {
+                padding: 45px 22px 25px;
+            }
+
         }
 
         @media (max-width: 350px) {
@@ -470,11 +582,14 @@
         }
 
     </style>
+
 </head>
 
 <body>
 
     <div id="nieve" aria-hidden="true"></div>
+
+    <!-- PORTADA -->
 
     <header>
 
@@ -496,6 +611,8 @@
 
     </header>
 
+    <!-- CUENTA ATRÁS -->
+
     <section class="contador">
 
         <p id="texto-contador">Tu próxima sorpresa en...</p>
@@ -503,6 +620,8 @@
         <div id="cuenta-atras"></div>
 
     </section>
+
+    <!-- CALENDARIO -->
 
     <main class="contenedor">
 
@@ -520,6 +639,8 @@
 
     </main>
 
+    <!-- PIE DE PÁGINA -->
+
     <footer>
 
         <p>Porque cualquier día es especial si es contigo.</p>
@@ -535,8 +656,7 @@
         <div class="modal-contenido"
              role="dialog"
              aria-modal="true"
-             aria-labelledby="modal-dia"
-             aria-describedby="modal-frase">
+             aria-labelledby="modal-dia">
 
             <button class="cerrar"
                     onclick="cerrarModal()"
@@ -548,11 +668,52 @@
 
             <p id="modal-dia"></p>
 
-            <p id="modal-frase"></p>
+            <!-- FORMULARIO DE CONTRASEÑA -->
 
-            <div class="decoracion">✧ ♡ ✧</div>
+            <form id="zona-contrasena" hidden>
 
-            <p class="firma">Con todo mi amor ♥</p>
+                <h2 class="titulo-contrasena">
+                    Solo para ti ♡
+                </h2>
+
+                <p class="texto-contrasena">
+                    Introduce nuestra contraseña para
+                    descubrir tu sorpresa de hoy.
+                </p>
+
+                <input
+                    type="password"
+                    id="input-contrasena"
+                    placeholder="Nuestra contraseña..."
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-label="Nuestra contraseña"
+                    required
+                >
+
+                <button type="submit"
+                        class="boton-desbloquear">
+                    Abrir mi sorpresa ♡
+                </button>
+
+                <p id="error-contrasena" role="status"></p>
+
+            </form>
+
+            <!-- MENSAJE ROMÁNTICO -->
+
+            <div id="zona-frase" hidden>
+
+                <p id="modal-frase"></p>
+
+                <div class="decoracion">✧ ♡ ✧</div>
+
+                <p class="firma" id="firma">
+                    Con todo mi amor ♥
+                </p>
+
+            </div>
 
         </div>
 
@@ -641,16 +802,20 @@
         ];
 
         // ==========================================
-        // CONFIGURACIÓN
+        // CONFIGURACIÓN GENERAL
         // ==========================================
 
         const ANIO = 2026;
 
-        // Zona horaria de Alemania y España peninsular.
         const ZONA_HORARIA = "Europe/Berlin";
 
+        // CONTRASEÑA PARA TODOS LOS DÍAS
+
+        const CONTRASENA = "rv";
+
         // Cambia a true para probar todas las casillas.
-        // IMPORTANTE: déjalo en false antes de publicar.
+        // Déjalo en false antes de publicar la web.
+
         const MODO_PRUEBA = false;
 
         const simbolos = [
@@ -664,6 +829,7 @@
 
         let ultimoDiaDisponible = -1;
         let ultimoFoco = null;
+        let diaSeleccionado = null;
 
         // ==========================================
         // FECHA Y DESBLOQUEO AUTOMÁTICO
@@ -737,7 +903,8 @@
                     fecha.mes === 12 &&
                     fecha.dia === dia;
 
-                const estilo = (dia - 1 + Math.floor((dia - 1) / 6)) % 6;
+                const estilo =
+                    (dia - 1 + Math.floor((dia - 1) / 6)) % 6;
 
                 casilla.className = `dia estilo-${estilo}`;
 
@@ -783,32 +950,69 @@
         }
 
         // ==========================================
-        // ABRIR Y CERRAR CASILLAS
+        // ABRIR CASILLA
         // ==========================================
 
         function abrirDia(dia) {
+
+            diaSeleccionado = dia;
+
+            ultimoFoco = document.activeElement;
 
             const modal = document.getElementById("modal");
             const icono = document.getElementById("modal-icono");
             const titulo = document.getElementById("modal-dia");
             const frase = document.getElementById("modal-frase");
 
-            ultimoFoco = document.activeElement;
+            const zonaContrasena =
+                document.getElementById("zona-contrasena");
+
+            const zonaFrase =
+                document.getElementById("zona-frase");
+
+            const input =
+                document.getElementById("input-contrasena");
+
+            const error =
+                document.getElementById("error-contrasena");
+
+            const firma =
+                document.getElementById("firma");
+
+            // Limpiar el contenido anterior
 
             titulo.textContent = `${dia} de diciembre`;
 
+            input.value = "";
+            error.textContent = "";
+            frase.textContent = "";
+
+            zonaContrasena.hidden = true;
+            zonaFrase.hidden = true;
+            firma.hidden = false;
+
+            // Comprobar si el día está disponible
+
             if (dia <= diasDisponibles()) {
 
-                icono.textContent = dia === 24 ? "🎄" : "💌";
+                // Mostrar formulario de contraseña
 
-                frase.textContent = frases[dia - 1];
+                icono.textContent = "🔐";
+
+                zonaContrasena.hidden = false;
 
             } else {
+
+                // Día futuro bloqueado
 
                 icono.textContent = "🔒";
 
                 frase.textContent =
                     "Todavía no, mi amor. Tendrás que esperar un poquito más para descubrir esta sorpresa.";
+
+                zonaFrase.hidden = false;
+
+                firma.hidden = true;
 
             }
 
@@ -816,9 +1020,102 @@
 
             document.body.style.overflow = "hidden";
 
+            if (dia <= diasDisponibles()) {
+
+                input.focus();
+
+            } else {
+
+                document.querySelector(".cerrar").focus();
+
+            }
+
+        }
+
+        // ==========================================
+        // COMPROBAR CONTRASEÑA
+        // ==========================================
+
+        function comprobarContrasena(evento) {
+
+            evento.preventDefault();
+
+            const input =
+                document.getElementById("input-contrasena");
+
+            const error =
+                document.getElementById("error-contrasena");
+
+            const respuesta =
+                input.value.trim().toLowerCase();
+
+            if (
+                !Number.isInteger(diaSeleccionado) ||
+                diaSeleccionado < 1 ||
+                diaSeleccionado > diasDisponibles()
+            ) {
+
+                cerrarModal();
+
+                return;
+
+            }
+
+            if (respuesta === CONTRASENA.toLowerCase()) {
+
+                mostrarFrase();
+
+            } else {
+
+                error.textContent =
+                    "Esa no es nuestra contraseña, mi amor. Inténtalo otra vez ♡";
+
+                input.classList.remove("temblar");
+
+                void input.offsetWidth;
+
+                input.classList.add("temblar");
+
+                input.value = "";
+
+                input.focus();
+
+            }
+
+        }
+
+        // ==========================================
+        // MOSTRAR FRASE
+        // ==========================================
+
+        function mostrarFrase() {
+
+            document.getElementById("zona-contrasena").hidden = true;
+
+            document.getElementById("zona-frase").hidden = false;
+
+            document.getElementById("modal-icono").textContent =
+                diaSeleccionado === 24 ? "🎄" : "💌";
+
+            document.getElementById("modal-frase").textContent =
+                frases[diaSeleccionado - 1];
+
+            document.getElementById("input-contrasena").value = "";
+
+            document.getElementById("error-contrasena").textContent = "";
+
+            document.getElementById("firma").hidden = false;
+
             document.querySelector(".cerrar").focus();
 
         }
+
+        document.getElementById("zona-contrasena")
+            .addEventListener("submit", comprobarContrasena);
+
+        // ==========================================
+        // CERRAR VENTANA
+        // ==========================================
 
         function cerrarModal() {
 
@@ -827,8 +1124,18 @@
 
             document.body.style.overflow = "";
 
+            document.getElementById("input-contrasena").value = "";
+
+            document.getElementById("error-contrasena").textContent = "";
+
+            document.getElementById("modal-frase").textContent = "";
+
+            diaSeleccionado = null;
+
             if (ultimoFoco && ultimoFoco.isConnected) {
+
                 ultimoFoco.focus();
+
             }
 
         }
@@ -837,23 +1144,55 @@
             .addEventListener("click", function(evento) {
 
                 if (evento.target === this) {
+
                     cerrarModal();
+
                 }
 
             });
 
         document.addEventListener("keydown", function(evento) {
 
-            const abierto = document.getElementById("modal")
-                .classList.contains("activo");
+            const modal = document.getElementById("modal");
 
-            if (evento.key === "Escape" && abierto) {
-                cerrarModal();
+            const abierto = modal.classList.contains("activo");
+
+            if (!abierto) {
+                return;
             }
 
-            if (evento.key === "Tab" && abierto) {
-                evento.preventDefault();
-                document.querySelector(".cerrar").focus();
+            if (evento.key === "Escape") {
+
+                cerrarModal();
+
+            }
+
+            // Mantener el foco dentro de la ventana
+
+            if (evento.key === "Tab") {
+
+                const elementos = Array.from(
+                    modal.querySelectorAll("button, input")
+                ).filter(elemento => elemento.getClientRects().length > 0);
+
+                const primero = elementos[0];
+
+                const ultimo = elementos[elementos.length - 1];
+
+                if (evento.shiftKey && document.activeElement === primero) {
+
+                    evento.preventDefault();
+
+                    ultimo.focus();
+
+                } else if (!evento.shiftKey && document.activeElement === ultimo) {
+
+                    evento.preventDefault();
+
+                    primero.focus();
+
+                }
+
             }
 
         });
@@ -866,26 +1205,32 @@
 
             const disponibles = diasDisponibles();
 
-            const contador = document.getElementById("cuenta-atras");
+            const contador =
+                document.getElementById("cuenta-atras");
 
-            const texto = document.getElementById("texto-contador");
+            const texto =
+                document.getElementById("texto-contador");
 
             if (disponibles !== ultimoDiaDisponible) {
+
                 crearCalendario();
+
             }
 
             if (disponibles >= 24) {
 
-                texto.textContent = "Todas las sorpresas están disponibles";
+                texto.textContent =
+                    "Todas las sorpresas están disponibles";
 
-                contador.textContent = "¡Feliz Navidad! ❤️";
+                contador.textContent =
+                    "¡Feliz Navidad! ❤️";
 
                 return;
 
             }
 
-            // En diciembre, Berlín utiliza UTC+1.
-            // La siguiente sorpresa se abre a medianoche.
+            // Medianoche de Alemania y España peninsular.
+            // En diciembre se utiliza UTC+1.
 
             const siguiente = new Date(
                 Date.UTC(ANIO, 11, disponibles + 1, -1, 0, 0)
@@ -896,15 +1241,20 @@
                 siguiente.getTime() - Date.now()
             );
 
-            const segundosTotales = Math.floor(diferencia / 1000);
+            const segundosTotales =
+                Math.floor(diferencia / 1000);
 
-            const dias = Math.floor(segundosTotales / 86400);
+            const dias =
+                Math.floor(segundosTotales / 86400);
 
-            const horas = Math.floor(segundosTotales / 3600) % 24;
+            const horas =
+                Math.floor(segundosTotales / 3600) % 24;
 
-            const minutos = Math.floor(segundosTotales / 60) % 60;
+            const minutos =
+                Math.floor(segundosTotales / 60) % 60;
 
-            const segundos = segundosTotales % 60;
+            const segundos =
+                segundosTotales % 60;
 
             const formato = numero =>
                 String(numero).padStart(2, "0");
@@ -937,11 +1287,14 @@
 
                 copo.textContent = "❄";
 
-                copo.style.left = Math.random() * 100 + "%";
+                copo.style.left =
+                    Math.random() * 100 + "%";
 
-                copo.style.fontSize = Math.random() * 12 + 7 + "px";
+                copo.style.fontSize =
+                    Math.random() * 12 + 7 + "px";
 
-                copo.style.opacity = Math.random() * 0.6 + 0.2;
+                copo.style.opacity =
+                    Math.random() * 0.6 + 0.2;
 
                 copo.style.animationDuration =
                     Math.random() * 12 + 9 + "s";
