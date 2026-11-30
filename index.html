@@ -2,14 +2,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nuestro calendario de Adviento ❤️</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
@@ -40,9 +38,7 @@
             color: var(--texto);
         }
 
-        /* ============================= */
         /* PORTADA */
-        /* ============================= */
 
         header {
             text-align: center;
@@ -86,9 +82,7 @@
             margin: 25px 0;
         }
 
-        /* ============================= */
         /* CUENTA ATRÁS */
-        /* ============================= */
 
         .contador {
             text-align: center;
@@ -110,9 +104,7 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* ============================= */
         /* CALENDARIO */
-        /* ============================= */
 
         .contenedor {
             width: 92%;
@@ -239,9 +231,7 @@
             border: 2px solid var(--dorado);
         }
 
-        /* ============================= */
         /* PROGRESO */
-        /* ============================= */
 
         .progreso {
             text-align: center;
@@ -268,9 +258,7 @@
             transition: width 0.5s;
         }
 
-        /* ============================= */
         /* VENTANA EMERGENTE */
-        /* ============================= */
 
         .modal {
             position: fixed;
@@ -342,9 +330,7 @@
             margin-top: 25px;
         }
 
-        /* ============================= */
         /* CONTRASEÑA */
-        /* ============================= */
 
         #zona-contrasena {
             margin: 25px 0;
@@ -414,9 +400,7 @@
             display: none !important;
         }
 
-        /* ============================= */
         /* NIEVE */
-        /* ============================= */
 
         #nieve {
             position: fixed;
@@ -434,9 +418,7 @@
             animation: caer linear infinite;
         }
 
-        /* ============================= */
         /* PIE DE PÁGINA */
-        /* ============================= */
 
         footer {
             text-align: center;
@@ -457,9 +439,7 @@
             letter-spacing: 2px;
         }
 
-        /* ============================= */
         /* ANIMACIONES */
-        /* ============================= */
 
         @keyframes caer {
             from {
@@ -521,9 +501,7 @@
             animation: temblar 0.3s ease;
         }
 
-        /* ============================= */
         /* ADAPTACIÓN A MÓVILES */
-        /* ============================= */
 
         @media (max-width: 700px) {
 
@@ -557,7 +535,6 @@
             .modal-contenido {
                 padding: 45px 22px 25px;
             }
-
         }
 
         @media (max-width: 350px) {
@@ -565,7 +542,6 @@
             .calendario {
                 grid-template-columns: repeat(3, 1fr);
             }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -578,11 +554,9 @@
             #nieve {
                 display: none;
             }
-
         }
 
     </style>
-
 </head>
 
 <body>
@@ -678,7 +652,7 @@
 
                 <p class="texto-contrasena">
                     Introduce nuestra contraseña para
-                    descubrir tu sorpresa de hoy.
+                    descubrir tu sorpresa.
                 </p>
 
                 <input
@@ -813,8 +787,11 @@
 
         const CONTRASENA = "rv";
 
-        // Cambia a true para probar todas las casillas.
-        // Déjalo en false antes de publicar la web.
+        // Permitir abrir el día 1 desde el 30 de noviembre.
+
+        const ADELANTAR_PRIMER_DIA = true;
+
+        // Cambiar a true permite probar los 24 días.
 
         const MODO_PRUEBA = false;
 
@@ -828,11 +805,12 @@
         ];
 
         let ultimoDiaDisponible = -1;
+        let ultimaFecha = "";
         let ultimoFoco = null;
         let diaSeleccionado = null;
 
         // ==========================================
-        // FECHA Y DESBLOQUEO AUTOMÁTICO
+        // OBTENER FECHA ACTUAL
         // ==========================================
 
         function obtenerFecha() {
@@ -853,8 +831,11 @@
                 mes: Number(valores.month),
                 dia: Number(valores.day)
             };
-
         }
+
+        // ==========================================
+        // DESBLOQUEO AUTOMÁTICO
+        // ==========================================
 
         function diasDisponibles() {
 
@@ -872,12 +853,23 @@
                 return 24;
             }
 
+            // El día 1 se puede abrir desde el 30 de noviembre.
+
+            if (
+                ADELANTAR_PRIMER_DIA &&
+                fecha.mes === 11 &&
+                fecha.dia === 30
+            ) {
+                return 1;
+            }
+
             if (fecha.mes < 12) {
                 return 0;
             }
 
-            return Math.min(fecha.dia, 24);
+            // El resto de días se abre en su fecha correspondiente.
 
+            return Math.min(fecha.dia, 24);
         }
 
         // ==========================================
@@ -886,8 +878,11 @@
 
         function crearCalendario() {
 
-            const calendario = document.getElementById("calendario");
+            const calendario =
+                document.getElementById("calendario");
+
             const disponibles = diasDisponibles();
+
             const fecha = obtenerFecha();
 
             calendario.innerHTML = "";
@@ -900,8 +895,15 @@
 
                 const esHoy =
                     fecha.anio === ANIO &&
-                    fecha.mes === 12 &&
-                    fecha.dia === dia;
+                    (
+                        (fecha.mes === 12 && fecha.dia === dia) ||
+                        (
+                            ADELANTAR_PRIMER_DIA &&
+                            fecha.mes === 11 &&
+                            fecha.dia === 30 &&
+                            dia === 1
+                        )
+                    );
 
                 const estilo =
                     (dia - 1 + Math.floor((dia - 1) / 6)) % 6;
@@ -933,10 +935,12 @@
                     </span>
                 `;
 
-                casilla.addEventListener("click", () => abrirDia(dia));
+                casilla.addEventListener(
+                    "click",
+                    () => abrirDia(dia)
+                );
 
                 calendario.appendChild(casilla);
-
             }
 
             document.getElementById("texto-progreso").textContent =
@@ -947,6 +951,8 @@
 
             ultimoDiaDisponible = disponibles;
 
+            ultimaFecha =
+                `${fecha.anio}-${fecha.mes}-${fecha.dia}`;
         }
 
         // ==========================================
@@ -959,10 +965,17 @@
 
             ultimoFoco = document.activeElement;
 
-            const modal = document.getElementById("modal");
-            const icono = document.getElementById("modal-icono");
-            const titulo = document.getElementById("modal-dia");
-            const frase = document.getElementById("modal-frase");
+            const modal =
+                document.getElementById("modal");
+
+            const icono =
+                document.getElementById("modal-icono");
+
+            const titulo =
+                document.getElementById("modal-dia");
+
+            const frase =
+                document.getElementById("modal-frase");
 
             const zonaContrasena =
                 document.getElementById("zona-contrasena");
@@ -979,7 +992,7 @@
             const firma =
                 document.getElementById("firma");
 
-            // Limpiar el contenido anterior
+            // Limpiar contenido anterior.
 
             titulo.textContent = `${dia} de diciembre`;
 
@@ -991,11 +1004,11 @@
             zonaFrase.hidden = true;
             firma.hidden = false;
 
-            // Comprobar si el día está disponible
+            // Comprobar si la casilla está disponible.
 
             if (dia <= diasDisponibles()) {
 
-                // Mostrar formulario de contraseña
+                // Solicitar contraseña.
 
                 icono.textContent = "🔐";
 
@@ -1003,7 +1016,7 @@
 
             } else {
 
-                // Día futuro bloqueado
+                // Día futuro bloqueado.
 
                 icono.textContent = "🔒";
 
@@ -1013,7 +1026,6 @@
                 zonaFrase.hidden = false;
 
                 firma.hidden = true;
-
             }
 
             modal.classList.add("activo");
@@ -1027,9 +1039,7 @@
             } else {
 
                 document.querySelector(".cerrar").focus();
-
             }
-
         }
 
         // ==========================================
@@ -1058,7 +1068,6 @@
                 cerrarModal();
 
                 return;
-
             }
 
             if (respuesta === CONTRASENA.toLowerCase()) {
@@ -1079,9 +1088,7 @@
                 input.value = "";
 
                 input.focus();
-
             }
-
         }
 
         // ==========================================
@@ -1107,7 +1114,6 @@
             document.getElementById("firma").hidden = false;
 
             document.querySelector(".cerrar").focus();
-
         }
 
         document.getElementById("zona-contrasena")
@@ -1135,9 +1141,7 @@
             if (ultimoFoco && ultimoFoco.isConnected) {
 
                 ultimoFoco.focus();
-
             }
-
         }
 
         document.getElementById("modal")
@@ -1146,16 +1150,16 @@
                 if (evento.target === this) {
 
                     cerrarModal();
-
                 }
-
             });
 
         document.addEventListener("keydown", function(evento) {
 
-            const modal = document.getElementById("modal");
+            const modal =
+                document.getElementById("modal");
 
-            const abierto = modal.classList.contains("activo");
+            const abierto =
+                modal.classList.contains("activo");
 
             if (!abierto) {
                 return;
@@ -1164,37 +1168,42 @@
             if (evento.key === "Escape") {
 
                 cerrarModal();
-
             }
 
-            // Mantener el foco dentro de la ventana
+            // Mantener el foco dentro de la ventana.
 
             if (evento.key === "Tab") {
 
                 const elementos = Array.from(
                     modal.querySelectorAll("button, input")
-                ).filter(elemento => elemento.getClientRects().length > 0);
+                ).filter(elemento =>
+                    elemento.getClientRects().length > 0
+                );
 
                 const primero = elementos[0];
 
-                const ultimo = elementos[elementos.length - 1];
+                const ultimo =
+                    elementos[elementos.length - 1];
 
-                if (evento.shiftKey && document.activeElement === primero) {
+                if (
+                    evento.shiftKey &&
+                    document.activeElement === primero
+                ) {
 
                     evento.preventDefault();
 
                     ultimo.focus();
 
-                } else if (!evento.shiftKey && document.activeElement === ultimo) {
+                } else if (
+                    !evento.shiftKey &&
+                    document.activeElement === ultimo
+                ) {
 
                     evento.preventDefault();
 
                     primero.focus();
-
                 }
-
             }
-
         });
 
         // ==========================================
@@ -1205,16 +1214,23 @@
 
             const disponibles = diasDisponibles();
 
+            const fecha = obtenerFecha();
+
+            const fechaActual =
+                `${fecha.anio}-${fecha.mes}-${fecha.dia}`;
+
             const contador =
                 document.getElementById("cuenta-atras");
 
             const texto =
                 document.getElementById("texto-contador");
 
-            if (disponibles !== ultimoDiaDisponible) {
+            if (
+                disponibles !== ultimoDiaDisponible ||
+                fechaActual !== ultimaFecha
+            ) {
 
                 crearCalendario();
-
             }
 
             if (disponibles >= 24) {
@@ -1226,15 +1242,23 @@
                     "¡Feliz Navidad! ❤️";
 
                 return;
-
             }
 
             // Medianoche de Alemania y España peninsular.
-            // En diciembre se utiliza UTC+1.
 
-            const siguiente = new Date(
+            let siguiente = new Date(
                 Date.UTC(ANIO, 11, disponibles + 1, -1, 0, 0)
             );
+
+            // Si el primer día está adelantado,
+            // la cuenta atrás inicial termina el 30 de noviembre.
+
+            if (disponibles === 0 && ADELANTAR_PRIMER_DIA) {
+
+                siguiente = new Date(
+                    Date.UTC(ANIO, 10, 30, -1, 0, 0)
+                );
+            }
 
             const diferencia = Math.max(
                 0,
@@ -1268,7 +1292,6 @@
                 `${formato(horas)}h : ` +
                 `${formato(minutos)}m : ` +
                 `${formato(segundos)}s`;
-
         }
 
         // ==========================================
@@ -1277,11 +1300,13 @@
 
         function crearNieve() {
 
-            const nieve = document.getElementById("nieve");
+            const nieve =
+                document.getElementById("nieve");
 
             for (let i = 0; i < 35; i++) {
 
-                const copo = document.createElement("span");
+                const copo =
+                    document.createElement("span");
 
                 copo.className = "copo";
 
@@ -1303,9 +1328,7 @@
                     -Math.random() * 20 + "s";
 
                 nieve.appendChild(copo);
-
             }
-
         }
 
         // ==========================================
@@ -1324,3 +1347,4 @@
 
 </body>
 </html>
+
