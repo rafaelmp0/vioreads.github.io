@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -38,7 +39,9 @@
             color: var(--texto);
         }
 
+        /* ============================= */
         /* PORTADA */
+        /* ============================= */
 
         header {
             text-align: center;
@@ -82,7 +85,9 @@
             margin: 25px 0;
         }
 
+        /* ============================= */
         /* CUENTA ATRÁS */
+        /* ============================= */
 
         .contador {
             text-align: center;
@@ -104,7 +109,9 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* ============================= */
         /* CALENDARIO */
+        /* ============================= */
 
         .contenedor {
             width: 92%;
@@ -231,7 +238,9 @@
             border: 2px solid var(--dorado);
         }
 
+        /* ============================= */
         /* PROGRESO */
+        /* ============================= */
 
         .progreso {
             text-align: center;
@@ -258,7 +267,9 @@
             transition: width 0.5s;
         }
 
+        /* ============================= */
         /* VENTANA EMERGENTE */
+        /* ============================= */
 
         .modal {
             position: fixed;
@@ -330,7 +341,9 @@
             margin-top: 25px;
         }
 
+        /* ============================= */
         /* CONTRASEÑA */
+        /* ============================= */
 
         #zona-contrasena {
             margin: 25px 0;
@@ -400,7 +413,9 @@
             display: none !important;
         }
 
+        /* ============================= */
         /* NIEVE */
+        /* ============================= */
 
         #nieve {
             position: fixed;
@@ -418,7 +433,9 @@
             animation: caer linear infinite;
         }
 
+        /* ============================= */
         /* PIE DE PÁGINA */
+        /* ============================= */
 
         footer {
             text-align: center;
@@ -439,7 +456,9 @@
             letter-spacing: 2px;
         }
 
+        /* ============================= */
         /* ANIMACIONES */
+        /* ============================= */
 
         @keyframes caer {
             from {
@@ -501,7 +520,9 @@
             animation: temblar 0.3s ease;
         }
 
+        /* ============================= */
         /* ADAPTACIÓN A MÓVILES */
+        /* ============================= */
 
         @media (max-width: 700px) {
 
@@ -1207,7 +1228,7 @@
         });
 
         // ==========================================
-        // CUENTA ATRÁS
+        // CUENTA ATRÁS CORREGIDA
         // ==========================================
 
         function actualizarContador() {
@@ -1225,6 +1246,8 @@
             const texto =
                 document.getElementById("texto-contador");
 
+            // Actualizar las casillas al cambiar de día.
+
             if (
                 disponibles !== ultimoDiaDisponible ||
                 fechaActual !== ultimaFecha
@@ -1232,6 +1255,8 @@
 
                 crearCalendario();
             }
+
+            // Cuando todas las casillas estén disponibles.
 
             if (disponibles >= 24) {
 
@@ -1244,21 +1269,45 @@
                 return;
             }
 
-            // Medianoche de Alemania y España peninsular.
+            let siguiente;
 
-            let siguiente = new Date(
-                Date.UTC(ANIO, 11, disponibles + 1, -1, 0, 0)
-            );
+            // Antes de diciembre, contar hasta el día 1.
+            // Aunque la primera casilla ya esté disponible.
 
-            // Si el primer día está adelantado,
-            // la cuenta atrás inicial termina el 30 de noviembre.
-
-            if (disponibles === 0 && ADELANTAR_PRIMER_DIA) {
+            if (
+                fecha.anio < ANIO ||
+                (fecha.anio === ANIO && fecha.mes < 12)
+            ) {
 
                 siguiente = new Date(
-                    Date.UTC(ANIO, 10, 30, -1, 0, 0)
+                    Date.UTC(ANIO, 11, 1, -1, 0, 0)
                 );
+
+                texto.textContent =
+                    "Nuestro calendario comienza en...";
+
+            } else {
+
+                // Durante diciembre, contar hasta
+                // la medianoche del próximo día.
+
+                siguiente = new Date(
+                    Date.UTC(
+                        ANIO,
+                        11,
+                        fecha.dia + 1,
+                        -1,
+                        0,
+                        0
+                    )
+                );
+
+                texto.textContent =
+                    "Tu próxima sorpresa en...";
             }
+
+            // Alemania y España peninsular utilizan
+            // UTC+1 durante diciembre.
 
             const diferencia = Math.max(
                 0,
@@ -1266,7 +1315,7 @@
             );
 
             const segundosTotales =
-                Math.floor(diferencia / 1000);
+                Math.ceil(diferencia / 1000);
 
             const dias =
                 Math.floor(segundosTotales / 86400);
@@ -1282,10 +1331,6 @@
 
             const formato = numero =>
                 String(numero).padStart(2, "0");
-
-            texto.textContent = disponibles === 0
-                ? "Nuestro calendario comienza en..."
-                : "Tu próxima sorpresa en...";
 
             contador.textContent =
                 (dias > 0 ? `${dias}d ` : "") +
@@ -1347,4 +1392,3 @@
 
 </body>
 </html>
-
