@@ -2,245 +2,121 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuestro calendario de Adviento ❤️</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b32">
+<title>La última recta · Nuestro Adviento ❤️</title>
 <style>
-:root{--crema:#fff8f0;--rojo:#a63d4d;--dorado:#c4a16a;--texto:#654047}
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:radial-gradient(ellipse at top,#f8dedd,#fff8f0 65%);font-family:'DM Sans',sans-serif;color:var(--texto)}
-header{text-align:center;padding:65px 20px 30px}.etiqueta{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--rojo)}
-.corazon{font-size:38px;margin:22px 0;color:var(--rojo);animation:latido 2s infinite}
-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,6vw,65px);font-weight:600;color:var(--rojo);line-height:1.15}
-.subtitulo{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px;margin:22px auto;max-width:500px;line-height:1.6}
-.decoracion{color:var(--dorado);letter-spacing:10px;margin:25px 0}
-.contador{text-align:center;margin:0 auto 35px;padding:20px}.contador p{font-size:12px;letter-spacing:2px;text-transform:uppercase}#cuenta-atras{font-size:28px;font-weight:600;color:var(--rojo);margin-top:12px;font-variant-numeric:tabular-nums}
-.contenedor{width:92%;max-width:1000px;margin:auto}.calendario{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
-.dia{position:relative;aspect-ratio:.9;border:1px solid #b4826e33;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;font-family:inherit;color:var(--rojo);box-shadow:0 4px 12px #65404710;transition:transform .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
-.dia:hover{transform:translateY(-5px);box-shadow:0 10px 20px #65404720}.dia:focus-visible,button:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
-.numero{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,5vw,45px);z-index:1}.simbolo{font-size:23px;margin-top:10px;z-index:1}.estado{font-size:12px;margin-top:10px;opacity:.7;z-index:1}
-.estilo-0{background:#f4d5d4}.estilo-1{background:#a63d4d;color:#fff8f0}.estilo-2{background:#fff1df}.estilo-3{background:#526b59;color:#fff8f0}.estilo-4{background:#e9b9ba}.estilo-5{background:#f3e5cd;color:#806037}
-.dia::before,.dia::after{content:'✧';position:absolute;opacity:.12}.dia::before{font-size:85px;top:-25px;right:-15px}.dia::after{font-size:65px;bottom:-25px;left:-10px}
-.bloqueado{opacity:.72}.disponible{border:2px solid var(--dorado)}.hoy{animation:brillo 3s infinite}.especial{background:#8d293d;color:#fff1df;border:2px solid var(--dorado)}
-.progreso{text-align:center;margin:35px auto;max-width:300px}.progreso p{font-size:13px;margin-bottom:12px}.barra{height:5px;background:#ecd7d3;border-radius:10px;overflow:hidden}#barra-progreso{height:100%;width:0;background:var(--rojo);transition:width .5s}
-.modal{position:fixed;inset:0;background:#35202790;backdrop-filter:blur(7px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.modal.activo{display:flex}
-.modal-contenido{position:relative;background:var(--crema);border:2px solid var(--dorado);border-radius:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;padding:55px 30px 35px;text-align:center;box-shadow:0 20px 80px #00000030;animation:aparecer .4s ease}
-.cerrar{position:absolute;top:12px;right:18px;font-size:30px;border:0;background:transparent;color:var(--rojo);cursor:pointer}#modal-icono{font-size:40px;margin-bottom:15px}#modal-dia{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--rojo)}
-#modal-frase{font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,5vw,30px);font-style:italic;line-height:1.6;margin:28px 0;white-space:pre-line;overflow-wrap:break-word}.firma{font-size:14px;color:var(--rojo);margin-top:25px}
-#modal-foto{display:block;width:100%;max-width:340px;max-height:45vh;object-fit:contain;border-radius:14px;margin:24px auto 0}
-#zona-contrasena{margin:25px 0}.titulo-contrasena{font-family:'Playfair Display',Georgia,serif;font-size:28px;color:var(--rojo);margin-bottom:15px}.texto-contrasena{font-size:15px;line-height:1.7;margin-bottom:25px}
-#input-contrasena{display:block;width:100%;border:1px solid #dcb4b7;border-radius:10px;background:white;padding:15px;font-family:inherit;font-size:16px;text-align:center;color:var(--texto);outline:none}#input-contrasena:focus{border-color:var(--rojo);box-shadow:0 0 0 3px #a63d4d15}
-.boton-desbloquear{width:100%;background:var(--rojo);color:white;border:0;border-radius:10px;padding:15px;margin-top:15px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}.boton-desbloquear:hover{background:#8d293d}#error-contrasena{color:var(--rojo);font-size:13px;margin-top:15px;line-height:1.5;min-height:20px}[hidden]{display:none!important}
-#nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}.copo{position:absolute;top:-20px;color:white;text-shadow:0 0 4px #d4b7b7;animation:caer linear infinite}
-footer{text-align:center;padding:25px 20px 45px}footer p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:17px}footer small{display:block;margin-top:15px;opacity:.6;font-size:11px;letter-spacing:2px}
-@keyframes caer{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes brillo{0%,100%{box-shadow:0 0 8px #c4a16a50}50%{box-shadow:0 0 25px #c4a16aa0}}@keyframes aparecer{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}@keyframes temblar{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.temblar{animation:temblar .3s ease}
-@media(max-width:700px){header{padding-top:40px}.calendario{grid-template-columns:repeat(4,1fr);gap:9px}.dia{border-radius:9px}.simbolo{font-size:18px;margin-top:5px}.estado{font-size:10px;margin-top:5px}.subtitulo{font-size:17px}.modal-contenido{padding:45px 22px 25px}}
-@media(max-width:350px){.calendario{grid-template-columns:repeat(3,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#nieve{display:none}}
+:root{--forest:#183b32;--deep:#102820;--cream:#fff5e3;--gold:#e7c58c;--red:#a53849;--muted:#c9d8c6;--ink:#38342c;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#345d49 0%,#183b32 43%,#102820 100%);color:var(--cream);font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #dfb871;outline-offset:4px}button:disabled{cursor:default}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow{position:absolute;top:-20px;color:#fff4d8;opacity:.5;animation:fall linear infinite;text-shadow:0 0 8px #fff2c0}.glow{position:absolute;width:3px;height:3px;background:#ffe4ae;border-radius:50%;box-shadow:0 0 13px 3px #f4c67977;animation:twinkle 3s ease-in-out infinite}
+@keyframes fall{to{transform:translate(45px,110vh) rotate(180deg)}}@keyframes twinkle{50%{opacity:.15}}
+.lights{display:flex;justify-content:space-around;position:absolute;top:0;width:100%;height:44px;border-top:2px solid #ba9a5d55}.bulb{width:7px;height:13px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 18px 4px #ffdb7c88;animation:twinkle 3s ease-in-out infinite;transform:translateY(4px)}
+main{position:relative;z-index:1;max-width:1080px;padding:70px 28px 30px;margin:auto}
+header{text-align:center;max-width:780px;margin:auto}.ornament{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--gold);font-size:17px}.ornament:before,.ornament:after{content:'';height:1px;width:62px;background:linear-gradient(90deg,transparent,#d7b87d)}.ornament:after{transform:rotate(180deg)}
+.eyebrow{margin:18px 0 13px;color:var(--gold);font:600 10px/1.5 system-ui;letter-spacing:.28em;text-transform:uppercase}
+h1{font:400 clamp(44px,7vw,87px)/.99 var(--serif);letter-spacing:-.055em;margin:0;text-wrap:balance}h1 em{color:var(--gold);font-weight:400}.intro{font-size:15px;line-height:1.75;color:#e3e7d6;max-width:460px;margin:20px auto 0}
+.countdown{margin:30px auto 34px;text-align:center}.countdown-label{font-size:10px;font-weight:650;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}.clock{display:flex;justify-content:center;align-items:center;gap:13px}.clock-unit{min-width:64px;border:1px solid #d5bd843b;border-radius:13px;padding:9px 10px;background:#f8eaca08}.clock-unit strong{display:block;font:400 31px/1 var(--serif);font-variant-numeric:tabular-nums}.clock-unit small{font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.clock-sep{color:var(--gold);font:25px var(--serif)}.endtext{font:italic 24px var(--serif);color:var(--gold)}
+.gift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto}
+.gift{position:relative;min-width:0;min-height:215px;border:1px solid #d5bc8a77;border-radius:15px;color:#fff5e3;background:#913c47;overflow:hidden;text-align:center;padding:16px 8px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate;box-shadow:0 12px 30px #071d2055;transition:transform .35s,box-shadow .35s}
+.gift:nth-child(2){background:#e8d5af;color:#71483c}.gift:nth-child(3){background:#355d4d;color:#fff5e3}.gift:nth-child(4){background:#9d4e4b;color:#fff5e3}
+.gift:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(45deg,transparent 0 17px,#fff8e315 17px 18px,transparent 18px 35px);opacity:.8}.gift:after{content:'';position:absolute;inset:8px;border:1px solid currentColor;border-radius:9px;opacity:.19;pointer-events:none}
+.gift:hover{transform:translateY(-7px);box-shadow:0 19px 36px #071d2080}.gift:active{transform:scale(.97)}
+.bow{position:relative;width:65px;height:39px;margin:0 auto 12px;filter:drop-shadow(0 3px 4px #35211633)}.bow:before,.bow:after{content:'';position:absolute;width:29px;height:20px;top:6px;border:6px solid #d7b06c;background:transparent}.bow:before{left:1px;transform:rotate(21deg);border-radius:50% 48% 15% 50%}.bow:after{right:1px;transform:rotate(-21deg);border-radius:48% 50% 50% 15%}.knot{position:absolute;top:14px;left:25px;width:15px;height:13px;border-radius:5px;background:#e4c081;z-index:1}.tail{position:absolute;top:24px;width:10px;height:17px;background:#d7b06c;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}.tail.l{left:21px;transform:rotate(22deg)}.tail.r{right:21px;transform:rotate(-22deg)}
+.date{font:400 56px/.96 var(--serif);letter-spacing:-.055em}.month{font-size:9px;letter-spacing:.23em;text-transform:uppercase;margin-top:8px}.status{font-size:10px;font-weight:650;margin-top:16px;letter-spacing:.05em}.gift.locked{filter:saturate(.8)}.gift.today{box-shadow:0 0 0 2px var(--gold),0 0 28px #ffe2a650,0 12px 30px #071d2080;animation:pulse 3s infinite}.gift.final{grid-column:1/-1;min-height:185px;flex-direction:row;gap:24px;background:radial-gradient(ellipse at center,#a23c4b 0%,#762737 70%);border:1px solid #e8c78b;box-shadow:0 12px 38px #091c1780}.gift.final .bow{width:65px;margin:0}.gift.final .date{font-size:76px}.gift.final .final-info{text-align:left}.gift.final .final-caption{font:italic clamp(18px,3vw,26px) var(--serif);color:#ffe0a2}.gift.final .status{margin-top:8px}.gift.final:before{background:radial-gradient(circle,#e9c98d88 1px,transparent 1.6px) 0 0/24px 24px}.final-date{text-align:center}.sparkles{font-size:27px;color:var(--gold)}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 40px #ffe2a680,0 12px 30px #071d2080}}
+footer{max-width:900px;margin:25px auto 0;text-align:center;color:#cad7c8}.progress{display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px}.track{overflow:hidden;background:#e8d6a52b;width:100px;height:4px;border-radius:10px}.track span{display:block;background:var(--gold);height:100%;transition:width .5s}.signature{font:italic 15px var(--serif);margin:18px 0 0;color:var(--gold)}
+dialog{border:1px solid #d5ad72;background:#fff7e9;color:var(--ink);border-radius:22px;padding:0;width:min(460px,calc(100% - 32px));max-height:90dvh;overflow:auto;box-shadow:0 24px 100px #0008}dialog::backdrop{background:#10241fbb;backdrop-filter:blur(8px)}dialog[open]{animation:unfold .4s cubic-bezier(.15,.8,.25,1)}@keyframes unfold{from{opacity:0;transform:translateY(25px) scale(.93)}to{opacity:1;transform:none}}
+.modal-inner{padding:42px 28px 30px;text-align:center;position:relative}.close{position:absolute;right:13px;top:9px;background:transparent;border:0;color:#8f3948;font-size:29px;width:38px;height:38px}.modal-date{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#9b4450;font-weight:700;margin:0 0 18px}.modal-heart{font-size:32px;color:#9b4450;margin-bottom:10px}.modal-inner h2{font:400 31px/1.15 var(--serif);color:#853643;margin:0 0 12px}.modal-inner p{line-height:1.6}.hint{font-size:14px;color:#6b5b51;margin:0 0 18px}.password{width:100%;border:1px solid #d9bfb1;background:#fffdf9;padding:14px;text-align:center;border-radius:10px;color:#493b34;font-size:16px}.submit{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:#913c47;color:white;font-weight:650;margin-top:10px}.submit:hover{background:#73343d}.error{font-size:13px;color:#9b3449;min-height:20px;margin:8px 0 0}.message{font:italic 25px/1.45 var(--serif);margin:16px 0 20px;overflow-wrap:anywhere;white-space:pre-wrap}.photo{display:block;max-width:100%;max-height:38vh;object-fit:contain;margin:0 auto 20px;border-radius:12px}.divider{color:#bd965f;letter-spacing:7px}.love{font-size:13px;color:#913c47;margin-bottom:0}.reveal{animation:unfold .5s ease both}.confetti{position:fixed;inset:0;pointer-events:none;z-index:4}.confetti i{position:absolute;top:-20px;width:8px;height:13px;background:var(--c);animation:confettiFall 2.8s ease-in forwards;transform:rotate(var(--r))}@keyframes confettiFall{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:0}}[hidden]{display:none!important}
+@media(max-width:680px){main{padding:52px 16px 25px}.intro{font-size:14px;margin-top:14px}.countdown{margin:24px auto}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.gift{min-height:169px;padding:11px 6px}.gift .bow{transform:scale(.85);margin-bottom:5px}.date{font-size:47px}.status{margin-top:12px}.gift.final{min-height:170px;gap:13px}.gift.final .date{font-size:62px}.sparkles{font-size:19px}.clock{gap:9px}.clock-unit{min-width:58px}.modal-inner{padding:38px 21px 24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene .snow,.confetti{display:none}}
 </style>
 </head>
 <body>
-<div id="nieve" aria-hidden="true"></div>
-<header><p class="etiqueta">Diciembre · 2026</p><div class="corazon">♥</div><h1>Nuestro calendario<br>de Adviento</h1><p class="subtitulo">24 días, 24 pequeñas razones para recordarte cuánto te quiero.</p><div class="decoracion">✧ ✦ ♡ ✦ ✧</div></header>
-<section class="contador"><p id="texto-contador"></p><div id="cuenta-atras"></div></section>
-<main class="contenedor"><div class="calendario" id="calendario"></div><div class="progreso"><p id="texto-progreso"></p><div class="barra"><div id="barra-progreso"></div></div></div></main>
-<footer><p>Porque cualquier día es especial si es contigo.</p><small>HECHO CON AMOR ♥ PARA TI</small></footer>
-<div class="modal" id="modal"><div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-dia"><button class="cerrar" type="button" aria-label="Cerrar mensaje">×</button><div id="modal-icono"></div><p id="modal-dia"></p>
-<form id="zona-contrasena" hidden><h2 class="titulo-contrasena">Solo para ti ♡</h2><p class="texto-contrasena">Introduce nuestra contraseña para descubrir tu sorpresa.</p><input type="password" id="input-contrasena" placeholder="Nuestra contraseña..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Nuestra contraseña" required><button type="submit" class="boton-desbloquear">Abrir mi sorpresa ♡</button><p id="error-contrasena" role="status"></p></form>
-<div id="zona-frase" hidden><img id="modal-foto" alt="Un recuerdo especial" hidden><p id="modal-frase"></p><div class="decoracion">✧ ♡ ✧</div><p class="firma" id="firma">Con todo mi amor ♥</p></div></div></div>
+<div class="scene" id="scene" aria-hidden="true"><div class="lights" id="lights"></div></div>
+<main>
+<header>
+<div class="ornament" aria-hidden="true">✦ ♡ ✦</div>
+<p class="eyebrow">Nuestro Adviento · Diciembre 2026</p>
+<h1>La última <em>recta</em></h1>
+<p class="intro">Cinco sorpresas más, mi amor. Y lo más bonito aún está por llegar.</p>
+</header>
+<section class="countdown" aria-label="Cuenta atrás para la próxima sorpresa">
+<div class="countdown-label" id="countLabel">Próxima sorpresa</div>
+<div class="clock" id="clock"><div class="clock-unit"><strong id="hours">00</strong><small>Horas</small></div><span class="clock-sep">:</span><div class="clock-unit"><strong id="minutes">00</strong><small>Min</small></div><span class="clock-sep">:</span><div class="clock-unit"><strong id="seconds">00</strong><small>Seg</small></div></div>
+<div id="endtext" class="endtext" hidden>¡Feliz Navidad, mi amor! ♡</div>
+</section>
+<section class="gift-grid" id="gifts" aria-label="Últimas cinco sorpresas"></section>
+<footer><div class="progress"><div class="track" aria-hidden="true"><span id="bar"></span></div><span id="progress"></span></div><p class="signature">Para ti, siempre. ♡</p></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-heading">
+<div class="modal-inner">
+<button class="close" id="close" aria-label="Cerrar" type="button">×</button>
+<p class="modal-date" id="modal-date"></p>
+<div id="gate">
+<div class="modal-heart" aria-hidden="true">♡</div>
+<h2 id="modal-heading">Solo para ti</h2>
+<p class="hint">Introduce nuestra contraseña para abrir tu regalo.</p>
+<form id="password-form">
+<input class="password" id="password" type="password" placeholder="Nuestra contraseña..." aria-label="Nuestra contraseña" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<button class="submit" type="submit">Abrir mi regalo ♡</button>
+<p class="error" id="error" role="status"></p>
+</form>
+</div>
+<div id="result" hidden><div class="modal-heart" id="result-icon" aria-hidden="true">♡</div><img class="photo" id="photo" alt="Sorpresa de Adviento" hidden><p class="message" id="message"></p><div class="divider" aria-hidden="true">✧ ♡ ✧</div><p class="love" id="love">Con todo mi amor ♥</p></div>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+</dialog>
 <script>
-// PERSONALIZA AQUÍ LAS 24 SORPRESAS.
-// Si no hay foto, deja foto: "". Los nombres deben coincidir con los archivos de GitHub.
-const sorpresas = [
-    // Día 1
-    { frase: "", foto: "" },
-    // Día 2
-    { frase: "", foto: "" },
-    // Día 3
-    { frase: "", foto: "" },
-    // Día 4
-    { frase: "", foto: "" },
-    // Día 5
-    { frase: "", foto: "" },
-    // Día 6
-    { frase: "", foto: "" },
-    // Día 7
-    { frase: "", foto: "" },
-    // Día 8
-    { frase: "", foto: "" },
-    // Día 9
-    { frase: "", foto: "" },
-    // Día 10
-    { frase: "", foto: "l" },
-    // Día 11
-    { frase: "", foto: "" },
-    // Día 12
-    { frase: "", foto: "" },
-    // Día 13
-    { frase: "", foto: "" },
-    // Día 14
-    { frase: "Feliz lunes, un día menos para EspañitaaAAaaAA, love uu", foto: "lunes.jpg" },
-    // Día 15
-    { frase: "Martes muy martes, ya mañana meridiano sin rima... A tope bby!!!", foto: "" },
-    // Día 16
-    { frase: "Los babys te mandan fuerza, YA ESTAMOS A MIERCOOOOOLEEEEES <3", foto: "miercoles.webp" },
-    // Día 17
-    { frase: "Espero que tengas un día muy bonito, te quiero mucho amore mio...", foto: "" },
-    // Día 18
-    { frase: "POR FIIIIIIIN, EN UNA SEMANA JUSTO ESTAMOS DIRECCIÓN ESPAÑITAAAAA JIJIJIJIJ LOVE YOU", foto: "perrito.webp" },
-    // Día 19
-    { frase: "Sábado sabadete... caerá algún plan o simplemente estaremos encamados...?", foto: "" },
-    // Día 20
-    { frase: "Vamos a por la última semana... ya está hecho bby jiji", foto: "domingo.jpeg" },
-    // Día 21
-    { frase: "", foto: "" },
-    // Día 22
-    { frase: "", foto: "" },
-    // Día 23
-    { frase: "", foto: "" },
-    // Día 24
-    { frase: "", foto: "" },
+const ANIO=2026, CONTRASENA="rv", ZONA="Europe/Berlin";
+// Cambia a true solo para probar; deja false al publicar.
+const MODO_PRUEBA=false;
+const regalos=[
+{dia:20,frase:"uy uy uy la que ha liado el pollito",foto:"dia20.jpeg"},
+{dia:21,frase:"ya casi estamos al dia...",foto:""},
+{dia:22,frase:"Más vale tarde que nunca SJASKAJ MAÑANA 4 HORAS Y LIBERTAD",foto:""},
+{dia:23,frase:"último día solos y juntos en nuestro nidito de amor inundado jsajsajs se arreglará el problema bby, te quieroo",foto:""},
+{dia:24,frase:"Otra nochebuena a tu lado, no puedo pedir más... contigo lo tengo todo, te quiero mi amor.",foto:"dia24.webp"}
 ];
-
-// CONFIGURACIÓN
-const ANIO = 2026;
-const ZONA_HORARIA = "Europe/Berlin";
-const CONTRASENA = "rv";
-const ADELANTAR_PRIMER_DIA = true;
-const MODO_PRUEBA = false;
-const simbolos = ["♡","🎄","✦","🎁","❄","🎀","♥","🕯️","✧","🌿","💌","★","🔔","♡","❄","🎄","🎀","✦","🧸","♥","🌙","🎁","💌","🎄"];
-const $ = id => document.getElementById(id);
-let ultimaFecha = "", diaSeleccionado = null, ultimoFoco = null;
-const form = $("zona-contrasena"), input = $("input-contrasena"), modal = $("modal"), foto = $("modal-foto");
-const formatoFecha = new Intl.DateTimeFormat("en-GB", {timeZone: ZONA_HORARIA, year:"numeric", month:"numeric", day:"numeric"});
-function obtenerFecha(ahora = new Date()) {
-    const p = Object.fromEntries(formatoFecha.formatToParts(ahora).map(x => [x.type,x.value]));
-    return {anio:Number(p.year), mes:Number(p.month), dia:Number(p.day)};
+const $=id=>document.getElementById(id);
+const fmt=new Intl.DateTimeFormat("en-GB",{timeZone:ZONA,year:"numeric",month:"numeric",day:"numeric"});
+function fecha(ahora=new Date()){const p=Object.fromEntries(fmt.formatToParts(ahora).map(x=>[x.type,x.value]));return Number(p.year)*10000+Number(p.month)*100+Number(p.day)}
+function disponible(dia,ahora=new Date()){return MODO_PRUEBA||fecha(ahora)>=ANIO*10000+1200+dia}
+const bow='<span class="bow" aria-hidden="true"><span class="knot"></span><span class="tail l"></span><span class="tail r"></span></span>';
+for(const r of regalos){
+ const b=document.createElement("button");b.type="button";b.className="gift"+(r.dia===24?" final":"");b.dataset.day=r.dia;
+ const date='<span class="date">'+r.dia+'</span><span class="month">Diciembre</span>';
+ if(r.dia===24)b.innerHTML=bow+'<span class="final-date" style="display:grid">'+date+'</span><span class="final-info"><span class="final-caption">Nochebuena</span><span class="status" style="display:block"></span></span><span class="sparkles" aria-hidden="true">✦</span>';
+ else b.innerHTML=bow+date+'<span class="status"></span>';
+ b.addEventListener("click",()=>abrir(r));$("gifts").append(b);
 }
-function diasDisponibles(fecha = obtenerFecha()) {
-    if (MODO_PRUEBA) return 24;
-    if (fecha.anio < ANIO) return 0;
-    if (fecha.anio > ANIO) return 24;
-    if (ADELANTAR_PRIMER_DIA && fecha.mes === 11 && fecha.dia === 30) return 1;
-    if (fecha.mes < 12) return 0;
-    return Math.min(fecha.dia,24);
+function tick(ahora=new Date()){
+ const hoy=fecha(ahora);let n=0;
+ for(const r of regalos){const b=document.querySelector('[data-day="'+r.dia+'"]'),open=disponible(r.dia,ahora),today=hoy===ANIO*10000+1200+r.dia;n+=Number(open);b.classList.toggle("locked",!open);b.classList.toggle("today",today);b.querySelector(".status").textContent=open?(today?"✦ Tu regalo de hoy":"♡ Abrir regalo"):"🔒 Aún por llegar";b.setAttribute("aria-label",r.dia+" de diciembre, "+(open?"disponible":"bloqueado"))}
+ $("bar").style.width=(n/5*100)+"%";$("progress").textContent=n+" de 5 regalos disponibles";
+ const next=regalos.find(r=>!disponible(r.dia,ahora));
+ $("clock").hidden=!next;$("endtext").hidden=!!next;
+ if(!next){$("countLabel").textContent="La espera ha terminado";return}
+ $("countLabel").textContent="Próximo regalo · "+next.dia+" de diciembre";
+ const s=Math.max(0,Math.ceil((Date.UTC(ANIO,11,next.dia,-1)-ahora.getTime())/1000)),pad=x=>String(x).padStart(2,"0");
+ $("hours").textContent=pad(Math.floor(s/3600));$("minutes").textContent=pad(Math.floor(s/60)%60);$("seconds").textContent=pad(s%60);
 }
-function tieneContenido(dia) {
-    const s = sorpresas[dia-1];
-    return Boolean(s && (s.frase.trim() || s.foto));
-}
-function crearCalendario(fecha = obtenerFecha()) {
-    const disponibles = diasDisponibles(fecha), calendario = $("calendario");
-    calendario.replaceChildren();
-    let total = 0;
-    for (let dia=1;dia<=24;dia++) {
-        const disponible = dia <= disponibles && tieneContenido(dia);
-        if (disponible) total++;
-        const hoy = fecha.anio === ANIO && ((fecha.mes===12 && fecha.dia===dia) || (ADELANTAR_PRIMER_DIA && fecha.mes===11 && fecha.dia===30 && dia===1));
-        const casilla = document.createElement("button");
-        casilla.type = "button";
-        casilla.className = `dia estilo-${(dia-1+Math.floor((dia-1)/6))%6} ${disponible?"disponible":"bloqueado"}${hoy?" hoy":""}${dia===24?" especial":""}`;
-        casilla.setAttribute("aria-label",`${dia} de diciembre`);
-        casilla.innerHTML = `<span class="numero">${dia}</span><span class="simbolo">${simbolos[dia-1]}</span><span class="estado">${disponible?"♡":"🔒"}</span>`;
-        casilla.addEventListener("click",()=>abrirDia(dia));
-        calendario.appendChild(casilla);
-    }
-    $("texto-progreso").textContent = `${total} de 24 sorpresas disponibles`;
-    $("barra-progreso").style.width = `${total/24*100}%`;
-    ultimaFecha = `${fecha.anio}-${fecha.mes}-${fecha.dia}`;
-}
-// Todas las casillas muestran primero la contraseña.
-function abrirDia(dia) {
-    diaSeleccionado = dia;
-    ultimoFoco = document.activeElement;
-    $("modal-dia").textContent = `${dia} de diciembre`;
-    $("modal-icono").textContent = "🔐";
-    $("modal-frase").textContent = "";
-    foto.hidden = true;
-    foto.removeAttribute("src");
-    $("firma").hidden = true;
-    $("zona-frase").hidden = true;
-    $("error-contrasena").textContent = "";
-    input.value = "";
-    form.hidden = false;
-    modal.classList.add("activo");
-    document.body.style.overflow = "hidden";
-    input.focus();
-}
-function mostrarMensaje(texto, icono, imagen = "", firma = false) {
-    form.hidden = true;
-    input.value = "";
-    $("error-contrasena").textContent = "";
-    $("modal-icono").textContent = icono;
-    $("modal-frase").textContent = texto;
-    foto.hidden = !imagen;
-    if (imagen) foto.src = imagen; else foto.removeAttribute("src");
-    $("firma").hidden = !firma;
-    $("zona-frase").hidden = false;
-    modal.querySelector(".cerrar").focus();
-}
-form.addEventListener("submit", evento => {
-    evento.preventDefault();
-    if (!Number.isInteger(diaSeleccionado) || diaSeleccionado<1 || diaSeleccionado>24) return;
-    if (input.value.trim().toLowerCase() !== CONTRASENA.toLowerCase()) {
-        $("error-contrasena").textContent = "Esa no es nuestra contraseña, mi amor. Inténtalo otra vez ♡";
-        input.classList.remove("temblar"); void input.offsetWidth; input.classList.add("temblar");
-        input.value = ""; input.focus(); return;
-    }
-    // La fecha se comprueba únicamente después de acertar la contraseña.
-    if (diaSeleccionado > diasDisponibles()) {
-        mostrarMensaje("Todavía no, mi amor. Tendrás que esperar un poquito más para descubrir esta sorpresa.","🔒");
-        return;
-    }
-    if (!tieneContenido(diaSeleccionado)) {
-        mostrarMensaje("Tu sorpresa está en camino, mi amor. ♡","💌"); return;
-    }
-    const s = sorpresas[diaSeleccionado-1];
-    mostrarMensaje(s.frase,diaSeleccionado===24?"🎄":"💌",s.foto,true);
+let selected=null,focusBefore=null;
+function abrir(r){selected=r;focusBefore=document.activeElement;$("modal-date").textContent=r.dia+" de diciembre";$("gate").hidden=false;$("result").hidden=true;$("password").value="";$("error").textContent="";$("photo").hidden=true;$("photo").removeAttribute("src");$("message").textContent="";$("modal").setAttribute("aria-labelledby","modal-heading");$("modal").showModal();$("password").focus()}
+$("password-form").addEventListener("submit",e=>{
+ e.preventDefault();if(!selected)return;
+ if($("password").value.trim().toLowerCase()!==CONTRASENA){$("error").textContent="Esa no es nuestra contraseña, mi amor. ♡";$("password").value="";$("password").focus();return}
+ $("password").value="";$("gate").hidden=true;$("result").hidden=false;$("result").className="reveal";$("modal").setAttribute("aria-labelledby","modal-date");const open=disponible(selected.dia);
+ $("message").textContent=open?selected.frase:"Todavía no, mi amor. La sorpresa te espera en su día. ♡";
+ $("result-icon").textContent=open?(selected.dia===24?"🎄":"♡"):"🔒";$("love").hidden=!open;
+ if(open&&selected.foto){$("photo").src=selected.foto;$("photo").hidden=false}else{$("photo").hidden=true}
+ $("close").focus();if(open&&selected.dia===24)celebrar();
 });
-function cerrarModal() {
-    modal.classList.remove("activo"); document.body.style.overflow = "";
-    input.value = ""; foto.hidden = true; foto.removeAttribute("src");
-    $("modal-frase").textContent = ""; $("error-contrasena").textContent = "";
-    diaSeleccionado = null;
-    if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
-}
-modal.querySelector(".cerrar").addEventListener("click",cerrarModal);
-modal.addEventListener("click",e=>{if(e.target===modal)cerrarModal()});
-document.addEventListener("keydown",e=>{
-    if(!modal.classList.contains("activo"))return;
-    if(e.key==="Escape")cerrarModal();
-    if(e.key==="Tab"){
-        const visibles=[...modal.querySelectorAll("button,input")].filter(x=>x.getClientRects().length);
-        const primero=visibles[0],ultimo=visibles[visibles.length-1];
-        if(e.shiftKey && document.activeElement===primero){e.preventDefault();ultimo.focus()}
-        else if(!e.shiftKey && document.activeElement===ultimo){e.preventDefault();primero.focus()}
-    }
-});
-// CUENTA ATRÁS: el 30 de noviembre cuenta hasta el 1 de diciembre.
-function actualizarContador(ahora = new Date()) {
-    const fecha=obtenerFecha(ahora), disponibles=diasDisponibles(fecha);
-    if(`${fecha.anio}-${fecha.mes}-${fecha.dia}`!==ultimaFecha)crearCalendario(fecha);
-    if(disponibles>=24){
-        $("texto-contador").textContent=MODO_PRUEBA?"Modo de prueba":"El calendario ha terminado";
-        $("cuenta-atras").textContent=MODO_PRUEBA?"Todas las fechas desbloqueadas":"¡Feliz Navidad! ❤️";return;
-    }
-    const antes=fecha.anio<ANIO || (fecha.anio===ANIO && fecha.mes<12);
-    const siguiente=Date.UTC(ANIO,11,antes?1:fecha.dia+1,-1,0,0);
-    $("texto-contador").textContent=antes?"Nuestro calendario comienza en...":"Tu próxima sorpresa en...";
-    const segundos=Math.max(0,Math.ceil((siguiente-ahora.getTime())/1000));
-    const d=Math.floor(segundos/86400),h=Math.floor(segundos/3600)%24,m=Math.floor(segundos/60)%60,s=segundos%60;
-    const f=n=>String(n).padStart(2,"0");
-    $("cuenta-atras").textContent=(d?`${d}d `:"")+`${f(h)}h : ${f(m)}m : ${f(s)}s`;
-}
-function crearNieve(){
-    for(let i=0;i<35;i++){
-        const copo=document.createElement("span");copo.className="copo";copo.textContent="❄";
-        copo.style.left=Math.random()*100+"%";copo.style.fontSize=Math.random()*12+7+"px";copo.style.opacity=Math.random()*.6+.2;
-        copo.style.animationDuration=Math.random()*12+9+"s";copo.style.animationDelay=-Math.random()*20+"s";$("nieve").appendChild(copo);
-    }
-}
-crearCalendario();crearNieve();actualizarContador();setInterval(actualizarContador,1000);
+$("close").addEventListener("click",()=>$("modal").close());$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").close()});$("modal").addEventListener("close",()=>{selected=null;$("password").value="";$("message").textContent="";$("photo").removeAttribute("src");$("photo").hidden=true;focusBefore?.focus()});
+function celebrar(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const area=$("confetti");area.replaceChildren();for(let i=0;i<55;i++){const c=document.createElement("i");c.style.cssText="left:"+Math.random()*100+"%;--c:"+["#e9c78c","#b03e51","#fff3df","#7eaa94"][i%4]+";--r:"+Math.random()*360+"deg;--x:"+(Math.random()*180-90)+"px;animation-delay:"+Math.random()*.7+"s";area.append(c)}setTimeout(()=>area.replaceChildren(),3600)}
+for(let i=0;i<22;i++){let b=document.createElement("span");b.className="bulb";b.style.animationDelay=(Math.random()*3)+"s";$("lights").append(b)}
+for(let i=0;i<35;i++){let flake=document.createElement("span");flake.className="snow";flake.textContent=i%3?"·":"❄";flake.style.cssText="left:"+Math.random()*100+"%;font-size:"+(8+Math.random()*12)+"px;animation-duration:"+(12+Math.random()*15)+"s;animation-delay:-"+Math.random()*25+"s";$("scene").append(flake)}
+for(let i=0;i<24;i++){let s=document.createElement("span");s.className="glow";s.style.cssText="top:"+Math.random()*100+"%;left:"+Math.random()*100+"%;animation-delay:"+Math.random()*3+"s";$("scene").append(s)}
+tick();setInterval(()=>tick(),1000);
 </script>
 </body>
 </html>
